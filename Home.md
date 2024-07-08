@@ -2,7 +2,7 @@
 
 Vocab Vault is a port of [Open Words TS](https://github.com/Templar-Development/Open-Words-TS) TypeScript code to Rust for future maintenance and improvement.
 
-Find the original Whitaker's Words written in Ada at https://github.com/dsanson/Words, thoughtfully documented and maintained by [dsanson](https://github.com/dsanson).  More information about William Whitaker and the Words program is available there.  
+Find the original Whitaker's Words written in Ada at https://github.com/dsanson/Words, thoughtfully documented and maintained by [dsanson](https://github.com/dsanson). More information about William Whitaker and the Words program is available there.
 
 ## CLI Usage Guide
 
@@ -17,9 +17,10 @@ To install and build from source, you must have [Rust](https://www.rust-lang.org
 ```bash
 $ git clone https://github.com/cqb13/vocab-vault.git
 $ cd vocab-vault
-$ cargo install --path .
 $ cargo build --release
 $ cargo run --release -- [command] [arguments]
+# to add to path
+$ cargo install --path .
 ```
 
 #### From Binary
@@ -37,55 +38,72 @@ You can also use the [website](https://learninglatin.net/translate) to translate
 
 **Note:** The website is currently using the original TypeScript code, not the Rust code.
 
-### Command Line Arguments
+### Usage
 
-- `--help` or `-h`: Display help information
-
-#### `transEng` Command (Translate English to Latin)
-
-Translate English text to Latin using the following command:
-
-```bash
-$ vocab_vault transEng "English text to translate" [-f]
+```sh
+  vocab-vault [COMMAND] [OPTIONS]
 ```
 
-- `"English text to translate"`: The English text you want to translate
-- Additional global arguments (see below)
+#### Commands
 
-#### `transLat` Command (Translate Latin to English)
-
-Translate Latin text to English using the following command:
-
-```bash
-$ vocab_vault transLat "Latin text to translate" [-t] [-f]
 ```
-
-- `"Latin text to translate"`: The Latin text you want to translate
-- `-t` or `--tricks`: Attempt to use various tricks on words for better results
-- `-u` or `--filter-uncommon`: Removes uncommon words
-- Additional global arguments (see below)
-
-### Global Arguments
-
-These arguments are applicable to both translation commands (`transEng` and `transLat`):
-
-- `-m <MAX_ENTRIES>` or `--max-entries <MAX_ENTRIES>`: The maximum number of entries to return (default: 6)
-- `-f` or `--formatted`: Format the output
-- `-c` or `--clean`: Remove objects with vague values, such as 'unknown' (requires `-f`)
-- `-s` or `--sort`: Sort the output by frequency
-- `-p` or `--pretty`: Display a pretty version of the output (requires `-f`)
-- `-d` or `--detailed`: Add more information to prettified output (requires `-p`)
+  transEng
+      Translate english to latin
+                                <WORDS>      The words to translate
+      -m           --max        <MAX>        The maximum number of translations per definition (default: 6)
+      -s           --sort       <>           Sort the output by word frequency
+      -p           --pretty     <>           Prints the output in a pretty format
+      -d           --detailed   <>           Adds more information to the pretty output
+  transLat
+      Translate latin to english
+                                <WORDS>      The words to translate
+      -m           --max        <MAX>        The maximum number of translations per definition (default: 6)
+      -s           --sort       <>           Sort the output by word frequency
+      -p           --pretty     <>           Prints the output in a pretty format
+      -d           --detailed   <>           Adds more information to the pretty output
+      -t           --tricks     <>           Will attempt to use various tricks to find the translation
+  getList
+      Gets a list of words based on the options provided
+                                <TYPE>       The type of words to get. Options: english, latin, inflections, not_packons, packons, prefixes, stems, suffixes, tackons, tickons, unique_latin
+      -p           --pos        <POS>        The part of speeches to include, separated by commas
+      -m           --max        <MAX>        The maximum word length
+      -n           --min        <MIN>        The minimum word length
+      -e           --exact      <EXACT>      The exact word length
+      -a           --amount     <AMOUNT>     The amount of words to get
+      -r           --random     <>           Get words from a random position
+      -d           --display    <>           Will display as json
+      -t           --to         <TO>         The file to export the results to
+  help
+      Helps you
+                                <COMMAND>    A command to help with
+  tui
+      Starts the tui (.help for info)
+```
 
 ### Example Usage
 
-Translate English to Latin with formatted output and cleaning:
+Help:
 
 ```bash
-$ vocab_vault transEng "why" -m 2 -f -c -s
+$ vocab_vault help
+
+$ vocab_vault help transEng
 ```
 
-Translate Latin to English with tricks and detailed, pretty, and formatted output:
+Translate English to Latin with 2 options per translation which are sorted by frequency:
 
 ```bash
-$ vocab_vault transLat "cur" -f -c -t -p
+$ vocab_vault transEng "why" -m 2 -s
+```
+
+Translate Latin to English with tricks and pretty output:
+
+```bash
+$ vocab_vault transLat "cur sum hic" -t -p
+```
+
+Get a list of Latin words with a specific part of speech and save it to a file:
+
+```bash
+$ vocab_vault getList "latin" -p noun,verb -m 6 -n 3 -t "latin_words.json"
 ```
